@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación - GameLevelUp</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- Slide 1: Portada -->
+        <section class="slide active" id="slide1">
+            <div class="cyber-grid"></div>
+            <div class="glow-orb orb1"></div>
+            <div class="glow-orb orb2"></div>
+            <div class="content-center">
+                <div class="logo-container">
+                    <span class="logo-icon">🎮</span>
+                </div>
+                <h1 class="main-title glitch" data-text="GameLevelUp">GameLevelUp</h1>
+                <p class="subtitle">Sistema de E-Commerce para Productos Gamer</p>
+                <div class="divider"></div>
+                <div class="info-box">
+                    <p class="info-label">Integrantes</p>
+                    <p class="info-names">Andrés Romero &nbsp;|&nbsp; Gonzalo Carvajal</p>
+                </div>
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-icon">👨‍🏫</span>
+                        <span>Prof. Fernando Sepúlveda</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🎓</span>
+                        <span>Ingeniería en Informática</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📚</span>
+                        <span>Sección 005V</span>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">01 / 08</div>
+        </section>
+
+        <!-- Slide 2: Backend y Base de Datos -->
+        <section class="slide" id="slide2">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">01</span>
+                <h2>Aplicación Backend & Base de Datos</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="tech-card">
+                        <div class="tech-icon">🗄️</div>
+                        <h3>Conexión a Base de Datos</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> MySQL 8.0 como sistema de gestión</li>
+                            <li><span class="check">✓</span> Base de datos: <code>GAMELEVEL</code></li>
+                            <li><span class="check">✓</span> Conexión mediante HikariCP (Pool)</li>
+                            <li><span class="check">✓</span> Hibernate ORM 6.6 para mapeo objeto-relacional</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">📊</div>
+                        <h3>Modelos de Datos</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> <strong>Usuario:</strong> id, correo, password, nombre, dirección, teléfono</li>
+                            <li><span class="check">✓</span> <strong>Producto:</strong> id, código, nombre, precio, descripción, categoría, imagen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">application.properties</span>
+                        </div>
+                        <pre class="code-content">
+<span class="code-comment"># Configuración Base de Datos</span>
+<span class="code-key">spring.datasource.url</span>=jdbc:mysql://
+    127.0.0.1:3306/GAMELEVEL
+
+<span class="code-key">spring.datasource.username</span>=root
+<span class="code-key">spring.jpa.hibernate.ddl-auto</span>=update
+
+<span class="code-comment"># Hibernate genera tablas automáticamente</span>
+<span class="code-key">spring.jpa.show-sql</span>=true</pre>
+                    </div>
+                    <!-- Screenshot de MySQL Workbench -->
+                    <div class="screenshot-container">
+                        <div class="terminal-mock">
+                            <div class="terminal-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span style="color: #888; margin-left: 10px;">MySQL - GAMELEVEL</span>
+                            </div>
+                            <div class="terminal-body">
+                                <pre style="color: #0f0; font-size: 0.75rem; text-align: left;">
+mysql> SHOW TABLES;
++--------------------+
+| Tables_in_GAMELEVEL|
++--------------------+
+| producto           |
+| usuario            |
++--------------------+
+
+mysql> DESC usuario;
++----------+--------------+
+| Field    | Type         |
++----------+--------------+
+| id       | bigint       |
+| correo   | varchar(255) |
+| password | varchar(255) |
+| role     | varchar(255) |
+| nombre   | varchar(255) |
++----------+--------------+</pre>
+                            </div>
+                        </div>
+                        <p class="screenshot-caption">💾 Base de Datos MySQL - Tablas creadas por Hibernate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">02 / 08</div>
+        </section>
+
+        <!-- Slide 3: API REST con Spring Boot -->
+        <section class="slide" id="slide3">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">02</span>
+                <h2>API REST con Spring Boot + Swagger</h2>
+            </div>
+            <div class="content-full">
+                <div class="api-grid">
+                    <div class="api-card">
+                        <div class="method get">GET</div>
+                        <div class="endpoint">/api/productos</div>
+                        <p>Obtener todos los productos del catálogo</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method post">POST</div>
+                        <div class="endpoint">/api/productos</div>
+                        <p>Crear nuevo producto (Admin + JWT)</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method put">PUT</div>
+                        <div class="endpoint">/api/productos/{id}</div>
+                        <p>Actualizar producto existente</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method delete">DELETE</div>
+                        <div class="endpoint">/api/productos/{id}</div>
+                        <p>Eliminar producto del sistema</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method post">POST</div>
+                        <div class="endpoint">/api/auth/register</div>
+                        <p>Registrar nuevo usuario</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method post">POST</div>
+                        <div class="endpoint">/api/auth/login</div>
+                        <p>Login y obtener token JWT</p>
+                    </div>
+                </div>
+                <div class="tech-stack">
+                    <h4>📚 Documentación Swagger UI: <code style="color: #00f0ff;">http://localhost:8081/swagger-ui.html</code></h4>
+                    <div class="stack-items">
+                        <span class="stack-badge">Spring Boot 3.5.7</span>
+                        <span class="stack-badge">SpringDoc OpenAPI 2.7</span>
+                        <span class="stack-badge">Spring Security</span>
+                        <span class="stack-badge">JWT (jjwt 0.12)</span>
+                    </div>
+                    <!-- Simulación Swagger UI -->
+                    <div class="screenshot-container">
+                        <div class="swagger-mock">
+                            <div class="swagger-header">
+                                <span style="color: #89bf04; font-weight: bold; font-size: 1.2rem;">swagger</span>
+                                <span style="color: #fff; margin-left: 5px;">GameLevelUp API</span>
+                            </div>
+                            <div class="swagger-body">
+                                <div class="swagger-endpoint">
+                                    <span class="swagger-method get">GET</span>
+                                    <span class="swagger-path">/api/productos</span>
+                                    <span class="swagger-desc">Obtener todos</span>
+                                </div>
+                                <div class="swagger-endpoint">
+                                    <span class="swagger-method post">POST</span>
+                                    <span class="swagger-path">/api/auth/login</span>
+                                    <span class="swagger-desc">Login JWT</span>
+                                </div>
+                                <div class="swagger-endpoint">
+                                    <span class="swagger-method post">POST</span>
+                                    <span class="swagger-path">/api/auth/register</span>
+                                    <span class="swagger-desc">Registro</span>
+                                </div>
+                                <div class="swagger-endpoint">
+                                    <span class="swagger-method delete">DELETE</span>
+                                    <span class="swagger-path">/api/productos/{id}</span>
+                                    <span class="swagger-desc">Eliminar (Admin)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="screenshot-caption">📖 Swagger UI - Documentación interactiva de la API REST</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">03 / 08</div>
+        </section>
+
+        <!-- Slide 4: Integración Frontend-Backend -->
+        <section class="slide" id="slide4">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">03</span>
+                <h2>Integración Frontend & Backend</h2>
+            </div>
+            <div class="content-integration">
+                <div class="architecture-diagram">
+                    <div class="arch-box frontend">
+                        <div class="arch-icon">⚛️</div>
+                        <h4>Frontend</h4>
+                        <p>React + TypeScript</p>
+                        <p class="port">:5173</p>
+                    </div>
+                    <div class="arch-arrow">
+                        <span class="arrow-text">fetch() / API REST</span>
+                        <div class="arrow-line">
+                            <span>→</span>
+                            <span>←</span>
+                        </div>
+                        <span class="arrow-text">JSON Response</span>
+                    </div>
+                    <div class="arch-box backend">
+                        <div class="arch-icon">🍃</div>
+                        <h4>Backend</h4>
+                        <p>Spring Boot</p>
+                        <p class="port">:8081</p>
+                    </div>
+                    <div class="arch-arrow-down">↓</div>
+                    <div class="arch-box database">
+                        <div class="arch-icon">🗄️</div>
+                        <h4>Database</h4>
+                        <p>MySQL 8.0</p>
+                        <p class="port">:3306</p>
+                    </div>
+                </div>
+                <div class="integration-features">
+                    <div class="feature-card">
+                        <span class="feature-icon">🔄</span>
+                        <h4>CORS Habilitado</h4>
+                        <p>Permite comunicación entre diferentes puertos</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📡</span>
+                        <h4>Comunicación Asíncrona</h4>
+                        <p>Fetch API con async/await para peticiones HTTP</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📦</span>
+                        <h4>Formato JSON</h4>
+                        <p>Intercambio de datos estructurados</p>
+                    </div>
+                </div>
+                <!-- Código de integración Frontend -->
+                <div class="screenshot-container full-width">
+                    <div class="code-window" style="max-width: 100%;">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">AdminProductos.tsx - Fetch con JWT</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.7rem;">
+<span class="code-comment">// Headers con token JWT</span>
+<span class="code-keyword">const</span> getAuthHeaders = () => {
+  <span class="code-keyword">const</span> token = localStorage.getItem(<span class="code-string">'token'</span>)
+  <span class="code-keyword">return</span> {
+    <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>,
+    ...(token && { <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${token}`</span> })
+  }
+}
+
+<span class="code-comment">// Petición al backend</span>
+<span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">'http://localhost:8081/api/productos'</span>, {
+  method: <span class="code-string">'POST'</span>,
+  headers: getAuthHeaders(),
+  body: JSON.stringify(formData)
+})</pre>
+                    </div>
+                    <p class="screenshot-caption">⚛️ React + TypeScript consumiendo API REST con JWT</p>
+                </div>
+            </div>
+            <div class="slide-number">04 / 08</div>
+        </section>
+
+        <!-- Slide 5: Autenticación de Usuarios -->
+        <section class="slide" id="slide5">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">04</span>
+                <h2>Autenticación con JWT</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="auth-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Login con Credenciales</h4>
+                                <p>POST /api/auth/login</p>
+                            </div>
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Generación de Token JWT</h4>
+                                <p>Firmado con clave secreta HS256</p>
+                            </div>
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Token incluye Rol</h4>
+                                <p>USER o ADMIN en el payload</p>
+                            </div>
+                        </div>
+                        <div class="flow-connector"></div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Acceso a Recursos</h4>
+                                <p>Authorization: Bearer {token}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">JwtService.java</span>
+                        </div>
+                        <pre class="code-content">
+<span class="code-keyword">public</span> String generateToken(
+    String email, String role) {
+    
+  <span class="code-keyword">return</span> Jwts.builder()
+    .subject(email)
+    .claim(<span class="code-string">"role"</span>, role)
+    .issuedAt(<span class="code-keyword">new</span> Date())
+    .expiration(<span class="code-keyword">new</span> Date(
+      System.currentTimeMillis() + 
+      <span class="code-string">86400000</span>)) <span class="code-comment">// 24h</span>
+    .signWith(secretKey)
+    .compact();
+}</pre>
+                    </div>
+                    <div class="security-badges">
+                        <span class="badge">🔐 JWT Token</span>
+                        <span class="badge">👤 Roles USER/ADMIN</span>
+                        <span class="badge">🛡️ BCrypt Password</span>
+                    </div>
+                    <!-- Mock de Login Admin -->
+                    <div class="screenshot-container">
+                        <div class="login-mock">
+                            <div class="login-icon">🔒</div>
+                            <h4 style="color: #333; margin: 10px 0;">Acceso Administrador</h4>
+                            <div class="login-field">
+                                <span>📧</span> admin@gamelevelup.com
+                            </div>
+                            <div class="login-field">
+                                <span>🔑</span> ••••••••
+                            </div>
+                            <div class="login-btn">Iniciar Sesión →</div>
+                        </div>
+                        <p class="screenshot-caption">🔐 Login Admin - Autenticación JWT</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">05 / 08</div>
+        </section>
+
+        <!-- Slide 6: Gestión de Sesiones -->
+        <section class="slide" id="slide6">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">05</span>
+                <h2>Gestión de Sesiones en Frontend</h2>
+            </div>
+            <div class="content-full">
+                <div class="session-diagram">
+                    <div class="browser-window">
+                        <div class="browser-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="url-bar">🔒 localhost:5173/admin/productos</span>
+                        </div>
+                        <div class="browser-content">
+                            <div class="storage-visual">
+                                <h4>💾 LocalStorage</h4>
+                                <div class="storage-item">
+                                    <span class="key">adminLoggedIn</span>
+                                    <span class="value">"true"</span>
+                                </div>
+                                <div class="storage-item">
+                                    <span class="key">userSession</span>
+                                    <span class="value">{user data}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="session-features">
+                    <div class="session-card">
+                        <div class="session-icon">🔑</div>
+                        <h4>Persistencia de Sesión</h4>
+                        <p>Los datos se mantienen incluso al cerrar el navegador</p>
+                    </div>
+                    <div class="session-card">
+                        <div class="session-icon">🔄</div>
+                        <h4>Estado Reactivo</h4>
+                        <p>React hooks (useState) para manejar el estado de autenticación</p>
+                    </div>
+                    <div class="session-card">
+                        <div class="session-icon">🚪</div>
+                        <h4>Logout Seguro</h4>
+                        <p>Limpieza completa de localStorage al cerrar sesión</p>
+                    </div>
+                    <div class="session-card">
+                        <div class="session-icon">🛡️</div>
+                        <h4>Verificación Automática</h4>
+                        <p>Comprobación de sesión en cada carga de página protegida</p>
+                    </div>
+                </div>
+                <!-- Mock de DevTools LocalStorage -->
+                <div class="screenshot-container full-width">
+                    <div class="devtools-mock">
+                        <div class="devtools-header">
+                            <span class="devtools-tab">Elements</span>
+                            <span class="devtools-tab">Console</span>
+                            <span class="devtools-tab active">Application</span>
+                            <span class="devtools-tab">Network</span>
+                        </div>
+                        <div class="devtools-body">
+                            <div class="devtools-sidebar">
+                                <div class="devtools-section">📁 Storage</div>
+                                <div class="devtools-item active">💾 LocalStorage</div>
+                                <div class="devtools-subitem">└ localhost:5173</div>
+                            </div>
+                            <div class="devtools-content">
+                                <table class="storage-table">
+                                    <tr><th>Key</th><th>Value</th></tr>
+                                    <tr><td class="key">token</td><td class="value">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnYW1l...</td></tr>
+                                    <tr><td class="key">isAdmin</td><td class="value">true</td></tr>
+                                    <tr><td class="key">userEmail</td><td class="value">admin@gamelevelup.com</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="screenshot-caption">🔧 DevTools → Application → LocalStorage - Token JWT almacenado</p>
+                </div>
+            </div>
+            <div class="slide-number">06 / 08</div>
+        </section>
+
+        <!-- Slide 7: Restricciones de Acceso -->
+        <section class="slide" id="slide7">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">06</span>
+                <h2>Restricciones de Acceso</h2>
+            </div>
+            <div class="content-access">
+                <div class="access-comparison">
+                    <div class="access-column user-access">
+                        <div class="access-header">
+                            <span class="user-icon">👤</span>
+                            <h3>Usuario Normal</h3>
+                        </div>
+                        <ul class="access-list">
+                            <li class="allowed"><span>✓</span> Ver catálogo de productos</li>
+                            <li class="allowed"><span>✓</span> Agregar al carrito</li>
+                            <li class="allowed"><span>✓</span> Registrarse / Login</li>
+                            <li class="allowed"><span>✓</span> Ver su cuenta</li>
+                            <li class="denied"><span>✗</span> Panel de administración</li>
+                            <li class="denied"><span>✗</span> Crear/Editar productos</li>
+                            <li class="denied"><span>✗</span> Eliminar productos</li>
+                        </ul>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="access-column admin-access">
+                        <div class="access-header">
+                            <span class="user-icon">👑</span>
+                            <h3>Administrador</h3>
+                        </div>
+                        <ul class="access-list">
+                            <li class="allowed"><span>✓</span> Todo lo del usuario normal</li>
+                            <li class="allowed"><span>✓</span> Acceso al panel admin</li>
+                            <li class="allowed"><span>✓</span> Crear nuevos productos</li>
+                            <li class="allowed"><span>✓</span> Editar productos existentes</li>
+                            <li class="allowed"><span>✓</span> Eliminar productos</li>
+                            <li class="allowed"><span>✓</span> Gestión completa CRUD</li>
+                            <li class="allowed"><span>✓</span> Ver estadísticas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="route-protection">
+                    <h4>🛡️ Rutas Protegidas en React Router</h4>
+                    <div class="routes-display">
+                        <code>/admin/login</code> → Página de login admin
+                        <code>/admin/productos</code> → Panel CRUD (requiere autenticación)
+                    </div>
+                </div>
+                <!-- Mock del Panel Admin con productos -->
+                <div class="screenshot-container full-width">
+                    <div class="code-window" style="max-width: 100%;">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">SecurityConfig.java - Control de Acceso</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.65rem; text-align: left;">
+<span class="code-comment">// Rutas públicas - Ver productos (GET)</span>
+.requestMatchers(HttpMethod.<span class="code-key">GET</span>, <span class="code-string">"/api/productos/**"</span>).permitAll()
+
+<span class="code-comment">// Rutas protegidas - CRUD productos (solo ADMIN)</span>
+.requestMatchers(HttpMethod.<span class="code-key">POST</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
+.requestMatchers(HttpMethod.<span class="code-key">PUT</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
+.requestMatchers(HttpMethod.<span class="code-key">DELETE</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
+
+<span class="code-comment">// Sesiones stateless (JWT)</span>
+.sessionManagement(session -> 
+    session.sessionCreationPolicy(<span class="code-key">SessionCreationPolicy.STATELESS</span>)
+)</pre>
+                    </div>
+                    <p class="screenshot-caption">🛡️ Spring Security - Solo ADMIN puede crear/editar/eliminar productos</p>
+                </div>
+            </div>
+            <div class="slide-number">07 / 08</div>
+        </section>
+
+        <!-- Slide 8: Cierre -->
+        <section class="slide" id="slide8">
+            <div class="cyber-grid"></div>
+            <div class="glow-orb orb1"></div>
+            <div class="glow-orb orb2"></div>
+            <div class="content-center">
+                <div class="logo-container large">
+                    <span class="logo-icon">🎮</span>
+                </div>
+                <h1 class="end-title">¡Gracias!</h1>
+                <p class="end-subtitle">GameLevelUp - Tu tienda gamer de confianza</p>
+                <div class="divider"></div>
+                <div class="tech-summary">
+                    <h4>Tecnologías Utilizadas</h4>
+                    <div class="tech-icons">
+                        <div class="tech-item">
+                            <span>⚛️</span>
+                            <p>React</p>
+                        </div>
+                        <div class="tech-item">
+                            <span>🍃</span>
+                            <p>Spring Boot</p>
+                        </div>
+                        <div class="tech-item">
+                            <span>🗄️</span>
+                            <p>MySQL</p>
+                        </div>
+                        <div class="tech-item">
+                            <span>📘</span>
+                            <p>TypeScript</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-final">
+                    <p>Andrés Romero &nbsp;•&nbsp; Gonzalo Carvajal</p>
+                    <p class="section-info">Ingeniería en Informática - Sección 005V</p>
+                </div>
+                <div class="questions">
+                    <span class="question-icon">❓</span>
+                    <p>¿Preguntas?</p>
+                </div>
+            </div>
+            <div class="slide-number">08 / 08</div>
+        </section>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
+            <span>◀</span> Anterior
+        </button>
+        <div class="slide-indicators" id="indicators"></div>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+            Siguiente <span>▶</span>
+        </button>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="keyboard-hint">
+        Usa las flechas ← → o haz clic en los botones para navegar
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
