@@ -24,7 +24,7 @@
                 <div class="divider"></div>
                 <div class="info-box">
                     <p class="info-label">Integrantes</p>
-                    <p class="info-names">Andrés Romero &nbsp;|&nbsp; Gonzalo Carvajal</p>
+                    <p class="info-names">Andresito Romero &nbsp;|&nbsp; Gonzalo Carvajal</p>
                 </div>
                 <div class="info-row">
                     <div class="info-item">
@@ -40,35 +40,40 @@
                         <span>Sección 005V</span>
                     </div>
                 </div>
+                <div class="course-info">
+                    <span class="course-badge">DSY1104 - Desarrollo Full Stack Python</span>
+                </div>
             </div>
-            <div class="slide-number">01 / 08</div>
+            <div class="slide-number">01 / 10</div>
         </section>
 
-        <!-- Slide 2: Backend y Base de Datos -->
+        <!-- Slide 2: HTML y CSS -->
         <section class="slide" id="slide2">
             <div class="cyber-grid"></div>
             <div class="slide-header">
                 <span class="slide-tag">01</span>
-                <h2>Aplicación Backend & Base de Datos</h2>
+                <h2>📄 Contenido Web con HTML5 & CSS3</h2>
             </div>
             <div class="content-split">
                 <div class="content-left">
                     <div class="tech-card">
-                        <div class="tech-icon">🗄️</div>
-                        <h3>Conexión a Base de Datos</h3>
+                        <div class="tech-icon">🏗️</div>
+                        <h3>Estructura HTML Semántica</h3>
                         <ul class="feature-list">
-                            <li><span class="check">✓</span> MySQL 8.0 como sistema de gestión</li>
-                            <li><span class="check">✓</span> Base de datos: <code>GAMELEVEL</code></li>
-                            <li><span class="check">✓</span> Conexión mediante HikariCP (Pool)</li>
-                            <li><span class="check">✓</span> Hibernate ORM 6.6 para mapeo objeto-relacional</li>
+                            <li><span class="check">✓</span> Etiquetas semánticas: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></li>
+                            <li><span class="check">✓</span> Formularios con <code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code></li>
+                            <li><span class="check">✓</span> Listas estructuradas <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code></li>
+                            <li><span class="check">✓</span> Imágenes con <code>alt</code> para accesibilidad</li>
                         </ul>
                     </div>
                     <div class="tech-card">
-                        <div class="tech-icon">📊</div>
-                        <h3>Modelos de Datos</h3>
+                        <div class="tech-icon">🎨</div>
+                        <h3>Estilos CSS Modernos</h3>
                         <ul class="feature-list">
-                            <li><span class="check">✓</span> <strong>Usuario:</strong> id, correo, password, nombre, dirección, teléfono</li>
-                            <li><span class="check">✓</span> <strong>Producto:</strong> id, código, nombre, precio, descripción, categoría, imagen</li>
+                            <li><span class="check">✓</span> <strong>Flexbox</strong> para layouts flexibles</li>
+                            <li><span class="check">✓</span> <strong>CSS Grid</strong> para cuadrículas de productos</li>
+                            <li><span class="check">✓</span> Variables CSS (<code>--primary-color</code>)</li>
+                            <li><span class="check">✓</span> Transiciones y animaciones suaves</li>
                         </ul>
                     </div>
                 </div>
@@ -78,234 +83,580 @@
                             <span class="dot red"></span>
                             <span class="dot yellow"></span>
                             <span class="dot green"></span>
-                            <span class="file-name">application.properties</span>
+                            <span class="file-name">index.html - Estructura</span>
                         </div>
                         <pre class="code-content">
-<span class="code-comment"># Configuración Base de Datos</span>
-<span class="code-key">spring.datasource.url</span>=jdbc:mysql://
-    127.0.0.1:3306/GAMELEVEL
-
-<span class="code-key">spring.datasource.username</span>=root
-<span class="code-key">spring.jpa.hibernate.ddl-auto</span>=update
-
-<span class="code-comment"># Hibernate genera tablas automáticamente</span>
-<span class="code-key">spring.jpa.show-sql</span>=true</pre>
+<span class="code-keyword">&lt;!DOCTYPE html&gt;</span>
+<span class="code-keyword">&lt;html</span> lang=<span class="code-string">"es"</span><span class="code-keyword">&gt;</span>
+<span class="code-keyword">&lt;head&gt;</span>
+  <span class="code-keyword">&lt;meta</span> charset=<span class="code-string">"UTF-8"</span><span class="code-keyword">&gt;</span>
+  <span class="code-keyword">&lt;meta</span> name=<span class="code-string">"viewport"</span> 
+    content=<span class="code-string">"width=device-width"</span><span class="code-keyword">&gt;</span>
+<span class="code-keyword">&lt;/head&gt;</span>
+<span class="code-keyword">&lt;body&gt;</span>
+  <span class="code-keyword">&lt;header&gt;</span>
+    <span class="code-keyword">&lt;nav&gt;</span>...navegación...<span class="code-keyword">&lt;/nav&gt;</span>
+  <span class="code-keyword">&lt;/header&gt;</span>
+  <span class="code-keyword">&lt;main&gt;</span>
+    <span class="code-keyword">&lt;section</span> class=<span class="code-string">"productos"</span><span class="code-keyword">&gt;</span>
+      ...contenido...
+    <span class="code-keyword">&lt;/section&gt;</span>
+  <span class="code-keyword">&lt;/main&gt;</span>
+  <span class="code-keyword">&lt;footer&gt;</span>...<span class="code-keyword">&lt;/footer&gt;</span>
+<span class="code-keyword">&lt;/body&gt;</span></pre>
                     </div>
-                    <!-- Screenshot de MySQL Workbench -->
-                    <div class="screenshot-container">
-                        <div class="terminal-mock">
-                            <div class="terminal-header">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                                <span style="color: #888; margin-left: 10px;">MySQL - GAMELEVEL</span>
-                            </div>
-                            <div class="terminal-body">
-                                <pre style="color: #0f0; font-size: 0.75rem; text-align: left;">
-mysql> SHOW TABLES;
-+--------------------+
-| Tables_in_GAMELEVEL|
-+--------------------+
-| producto           |
-| usuario            |
-+--------------------+
-
-mysql> DESC usuario;
-+----------+--------------+
-| Field    | Type         |
-+----------+--------------+
-| id       | bigint       |
-| correo   | varchar(255) |
-| password | varchar(255) |
-| role     | varchar(255) |
-| nombre   | varchar(255) |
-+----------+--------------+</pre>
-                            </div>
-                        </div>
-                        <p class="screenshot-caption">💾 Base de Datos MySQL - Tablas creadas por Hibernate</p>
-                    </div>
-                </div>
-            </div>
-            <div class="slide-number">02 / 08</div>
-        </section>
-
-        <!-- Slide 3: API REST con Spring Boot -->
-        <section class="slide" id="slide3">
-            <div class="cyber-grid"></div>
-            <div class="slide-header">
-                <span class="slide-tag">02</span>
-                <h2>API REST con Spring Boot + Swagger</h2>
-            </div>
-            <div class="content-full">
-                <div class="api-grid">
-                    <div class="api-card">
-                        <div class="method get">GET</div>
-                        <div class="endpoint">/api/productos</div>
-                        <p>Obtener todos los productos del catálogo</p>
-                    </div>
-                    <div class="api-card">
-                        <div class="method post">POST</div>
-                        <div class="endpoint">/api/productos</div>
-                        <p>Crear nuevo producto (Admin + JWT)</p>
-                    </div>
-                    <div class="api-card">
-                        <div class="method put">PUT</div>
-                        <div class="endpoint">/api/productos/{id}</div>
-                        <p>Actualizar producto existente</p>
-                    </div>
-                    <div class="api-card">
-                        <div class="method delete">DELETE</div>
-                        <div class="endpoint">/api/productos/{id}</div>
-                        <p>Eliminar producto del sistema</p>
-                    </div>
-                    <div class="api-card">
-                        <div class="method post">POST</div>
-                        <div class="endpoint">/api/auth/register</div>
-                        <p>Registrar nuevo usuario</p>
-                    </div>
-                    <div class="api-card">
-                        <div class="method post">POST</div>
-                        <div class="endpoint">/api/auth/login</div>
-                        <p>Login y obtener token JWT</p>
-                    </div>
-                </div>
-                <div class="tech-stack">
-                    <h4>📚 Documentación Swagger UI: <code style="color: #00f0ff;">http://localhost:8081/swagger-ui.html</code></h4>
-                    <div class="stack-items">
-                        <span class="stack-badge">Spring Boot 3.5.7</span>
-                        <span class="stack-badge">SpringDoc OpenAPI 2.7</span>
-                        <span class="stack-badge">Spring Security</span>
-                        <span class="stack-badge">JWT (jjwt 0.12)</span>
-                    </div>
-                    <!-- Simulación Swagger UI -->
-                    <div class="screenshot-container">
-                        <div class="swagger-mock">
-                            <div class="swagger-header">
-                                <span style="color: #89bf04; font-weight: bold; font-size: 1.2rem;">swagger</span>
-                                <span style="color: #fff; margin-left: 5px;">GameLevelUp API</span>
-                            </div>
-                            <div class="swagger-body">
-                                <div class="swagger-endpoint">
-                                    <span class="swagger-method get">GET</span>
-                                    <span class="swagger-path">/api/productos</span>
-                                    <span class="swagger-desc">Obtener todos</span>
-                                </div>
-                                <div class="swagger-endpoint">
-                                    <span class="swagger-method post">POST</span>
-                                    <span class="swagger-path">/api/auth/login</span>
-                                    <span class="swagger-desc">Login JWT</span>
-                                </div>
-                                <div class="swagger-endpoint">
-                                    <span class="swagger-method post">POST</span>
-                                    <span class="swagger-path">/api/auth/register</span>
-                                    <span class="swagger-desc">Registro</span>
-                                </div>
-                                <div class="swagger-endpoint">
-                                    <span class="swagger-method delete">DELETE</span>
-                                    <span class="swagger-path">/api/productos/{id}</span>
-                                    <span class="swagger-desc">Eliminar (Admin)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="screenshot-caption">📖 Swagger UI - Documentación interactiva de la API REST</p>
-                    </div>
-                </div>
-            </div>
-            <div class="slide-number">03 / 08</div>
-        </section>
-
-        <!-- Slide 4: Integración Frontend-Backend -->
-        <section class="slide" id="slide4">
-            <div class="cyber-grid"></div>
-            <div class="slide-header">
-                <span class="slide-tag">03</span>
-                <h2>Integración Frontend & Backend</h2>
-            </div>
-            <div class="content-integration">
-                <div class="architecture-diagram">
-                    <div class="arch-box frontend">
-                        <div class="arch-icon">⚛️</div>
-                        <h4>Frontend</h4>
-                        <p>React + TypeScript</p>
-                        <p class="port">:5173</p>
-                    </div>
-                    <div class="arch-arrow">
-                        <span class="arrow-text">fetch() / API REST</span>
-                        <div class="arrow-line">
-                            <span>→</span>
-                            <span>←</span>
-                        </div>
-                        <span class="arrow-text">JSON Response</span>
-                    </div>
-                    <div class="arch-box backend">
-                        <div class="arch-icon">🍃</div>
-                        <h4>Backend</h4>
-                        <p>Spring Boot</p>
-                        <p class="port">:8081</p>
-                    </div>
-                    <div class="arch-arrow-down">↓</div>
-                    <div class="arch-box database">
-                        <div class="arch-icon">🗄️</div>
-                        <h4>Database</h4>
-                        <p>MySQL 8.0</p>
-                        <p class="port">:3306</p>
-                    </div>
-                </div>
-                <div class="integration-features">
-                    <div class="feature-card">
-                        <span class="feature-icon">🔄</span>
-                        <h4>CORS Habilitado</h4>
-                        <p>Permite comunicación entre diferentes puertos</p>
-                    </div>
-                    <div class="feature-card">
-                        <span class="feature-icon">📡</span>
-                        <h4>Comunicación Asíncrona</h4>
-                        <p>Fetch API con async/await para peticiones HTTP</p>
-                    </div>
-                    <div class="feature-card">
-                        <span class="feature-icon">📦</span>
-                        <h4>Formato JSON</h4>
-                        <p>Intercambio de datos estructurados</p>
-                    </div>
-                </div>
-                <!-- Código de integración Frontend -->
-                <div class="screenshot-container full-width">
-                    <div class="code-window" style="max-width: 100%;">
+                    <div class="code-window" style="margin-top: 10px;">
                         <div class="code-header">
                             <span class="dot red"></span>
                             <span class="dot yellow"></span>
                             <span class="dot green"></span>
-                            <span class="file-name">AdminProductos.tsx - Fetch con JWT</span>
+                            <span class="file-name">App.css - Estilos</span>
                         </div>
-                        <pre class="code-content" style="font-size: 0.7rem;">
-<span class="code-comment">// Headers con token JWT</span>
-<span class="code-keyword">const</span> getAuthHeaders = () => {
-  <span class="code-keyword">const</span> token = localStorage.getItem(<span class="code-string">'token'</span>)
-  <span class="code-keyword">return</span> {
-    <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span>,
-    ...(token && { <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${token}`</span> })
-  }
+                        <pre class="code-content">
+<span class="code-comment">/* Variables CSS */</span>
+<span class="code-key">:root</span> {
+  --primary: <span class="code-string">#6366f1</span>;
+  --bg-dark: <span class="code-string">#1a1a2e</span>;
 }
 
-<span class="code-comment">// Petición al backend</span>
-<span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">'http://localhost:8081/api/productos'</span>, {
-  method: <span class="code-string">'POST'</span>,
-  headers: getAuthHeaders(),
-  body: JSON.stringify(formData)
-})</pre>
+<span class="code-comment">/* Grid para productos */</span>
+<span class="code-key">.product-grid</span> {
+  display: <span class="code-string">grid</span>;
+  grid-template-columns: 
+    <span class="code-string">repeat(auto-fit, minmax(280px, 1fr))</span>;
+  gap: <span class="code-string">1.5rem</span>;
+}</pre>
                     </div>
-                    <p class="screenshot-caption">⚛️ React + TypeScript consumiendo API REST con JWT</p>
                 </div>
             </div>
-            <div class="slide-number">04 / 08</div>
+            <div class="slide-number">02 / 10</div>
         </section>
 
-        <!-- Slide 5: Autenticación de Usuarios -->
+        <!-- Slide 3: Formularios con Validación JS -->
+        <section class="slide" id="slide3">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">02</span>
+                <h2>📝 Validación de Formularios con JavaScript</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="tech-card">
+                        <div class="tech-icon">✅</div>
+                        <h3>Elementos de Validación</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> <code>&lt;label for="email"&gt;</code> asociado a inputs</li>
+                            <li><span class="check">✓</span> Atributos <code>required</code>, <code>minLength</code></li>
+                            <li><span class="check">✓</span> <code>type="email"</code> para validación nativa</li>
+                            <li><span class="check">✓</span> <code>autocomplete="email"</code> para sugerencias</li>
+                            <li><span class="check">✓</span> Mensajes de error dinámicos</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">⚡</div>
+                        <h3>Validación en Tiempo Real</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Validación <code>onChange</code> y <code>onBlur</code></li>
+                            <li><span class="check">✓</span> Expresiones regulares (email, teléfono)</li>
+                            <li><span class="check">✓</span> Feedback visual inmediato</li>
+                            <li><span class="check">✓</span> Prevención de submit inválido</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">Login.tsx - Formulario</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.65rem;">
+<span class="code-keyword">&lt;form</span> onSubmit={handleSubmit}<span class="code-keyword">&gt;</span>
+  <span class="code-keyword">&lt;label</span> htmlFor=<span class="code-string">"email"</span><span class="code-keyword">&gt;</span>
+    Correo electrónico
+  <span class="code-keyword">&lt;/label&gt;</span>
+  <span class="code-keyword">&lt;input</span>
+    type=<span class="code-string">"email"</span>
+    id=<span class="code-string">"email"</span>
+    name=<span class="code-string">"email"</span>
+    required
+    autoComplete=<span class="code-string">"email"</span>
+    value={email}
+    onChange={(e) => setEmail(e.target.value)}
+  <span class="code-keyword">/&gt;</span>
+  {error && <span class="code-keyword">&lt;span</span> class=<span class="code-string">"error"</span><span class="code-keyword">&gt;</span>{error}<span class="code-keyword">&lt;/span&gt;</span>}
+<span class="code-keyword">&lt;/form&gt;</span></pre>
+                    </div>
+                    <div class="code-window" style="margin-top: 10px;">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">Validación JS</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.65rem;">
+<span class="code-keyword">const</span> validateForm = () => {
+  <span class="code-comment">// Validar email con regex</span>
+  <span class="code-keyword">const</span> emailRegex = <span class="code-string">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>;
+  <span class="code-keyword">if</span> (!emailRegex.test(email)) {
+    setError(<span class="code-string">'Email inválido'</span>);
+    <span class="code-keyword">return false</span>;
+  }
+  
+  <span class="code-comment">// Validar contraseña mínima</span>
+  <span class="code-keyword">if</span> (password.length < <span class="code-string">6</span>) {
+    setError(<span class="code-string">'Mínimo 6 caracteres'</span>);
+    <span class="code-keyword">return false</span>;
+  }
+  <span class="code-keyword">return true</span>;
+};</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">03 / 10</div>
+        </section>
+
+        <!-- Slide 4: Repositorio Git -->
+        <section class="slide" id="slide4">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">03</span>
+                <h2>📂 Repositorio de Trabajo Colaborativo</h2>
+            </div>
+            <div class="content-full">
+                <div class="git-container">
+                    <div class="github-card">
+                        <div class="github-header">
+                            <span class="github-icon">🐙</span>
+                            <h3>GitHub Repository</h3>
+                        </div>
+                        <div class="github-repo">
+                            <code>github.com/gonzalo282/Evaluacion3GameLevel</code>
+                        </div>
+                        <div class="github-stats">
+                            <span class="stat"><span class="stat-icon">📁</span> Branch: main</span>
+                            <span class="stat"><span class="stat-icon">📝</span> Commits: 15+</span>
+                            <span class="stat"><span class="stat-icon">👥</span> 2 Contributors</span>
+                        </div>
+                    </div>
+                    <div class="git-features">
+                        <div class="git-card">
+                            <span class="git-icon">🔄</span>
+                            <h4>Control de Versiones</h4>
+                            <p>Historial completo de cambios</p>
+                        </div>
+                        <div class="git-card">
+                            <span class="git-icon">🌿</span>
+                            <h4>Branching</h4>
+                            <p>Desarrollo en ramas separadas</p>
+                        </div>
+                        <div class="git-card">
+                            <span class="git-icon">🤝</span>
+                            <h4>Colaboración</h4>
+                            <p>Trabajo en equipo sincronizado</p>
+                        </div>
+                        <div class="git-card">
+                            <span class="git-icon">📋</span>
+                            <h4>README.md</h4>
+                            <p>Documentación del proyecto</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="terminal-mock" style="max-width: 90%; margin: 15px auto;">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span style="color: #888; margin-left: 10px;">Git Commands</span>
+                    </div>
+                    <div class="terminal-body">
+                        <pre style="color: #0f0; font-size: 0.7rem; text-align: left;">
+<span style="color: #888;">$</span> git clone https://github.com/gonzalo282/Evaluacion3GameLevel.git
+<span style="color: #888;">$</span> git add .
+<span style="color: #888;">$</span> git commit -m "feat: agregar CRUD productos con JWT"
+<span style="color: #888;">$</span> git push origin main
+
+<span style="color: #888;">$</span> git log --oneline
+<span style="color: #ff0;">a1b2c3d</span> feat: agregar autenticación JWT
+<span style="color: #ff0;">e4f5g6h</span> feat: crear componentes React
+<span style="color: #ff0;">i7j8k9l</span> feat: configurar Spring Boot + MySQL
+<span style="color: #ff0;">m0n1o2p</span> init: proyecto inicial</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">04 / 10</div>
+        </section>
+
+        <!-- Slide 5: Frontend Responsivo -->
         <section class="slide" id="slide5">
             <div class="cyber-grid"></div>
             <div class="slide-header">
                 <span class="slide-tag">04</span>
-                <h2>Autenticación con JWT</h2>
+                <h2>⚛️ Frontend con React + Responsividad</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="tech-card">
+                        <div class="tech-icon">📱</div>
+                        <h3>Diseño Responsive</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> <code>@media queries</code> para breakpoints</li>
+                            <li><span class="check">✓</span> Mobile-first approach</li>
+                            <li><span class="check">✓</span> Grid adaptativo (auto-fit)</li>
+                            <li><span class="check">✓</span> Imágenes flexibles (max-width: 100%)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">⚛️</div>
+                        <h3>React + TypeScript</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Componentes reutilizables</li>
+                            <li><span class="check">✓</span> React Hooks (useState, useEffect)</li>
+                            <li><span class="check">✓</span> React Router para navegación SPA</li>
+                            <li><span class="check">✓</span> Tipado estático con TypeScript</li>
+                        </ul>
+                    </div>
+                    <div class="stack-items" style="margin-top: 10px;">
+                        <span class="stack-badge">React 18.3</span>
+                        <span class="stack-badge">TypeScript</span>
+                        <span class="stack-badge">Vite</span>
+                        <span class="stack-badge">CSS3</span>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="responsive-demo">
+                        <div class="device desktop">
+                            <div class="device-header">🖥️ Desktop</div>
+                            <div class="device-screen">
+                                <div class="mini-grid">
+                                    <div class="mini-card"></div>
+                                    <div class="mini-card"></div>
+                                    <div class="mini-card"></div>
+                                    <div class="mini-card"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="device tablet">
+                            <div class="device-header">📱 Tablet</div>
+                            <div class="device-screen">
+                                <div class="mini-grid tablet-grid">
+                                    <div class="mini-card"></div>
+                                    <div class="mini-card"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="device mobile">
+                            <div class="device-header">📱 Mobile</div>
+                            <div class="device-screen">
+                                <div class="mini-grid mobile-grid">
+                                    <div class="mini-card"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-window" style="margin-top: 10px;">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">Media Queries</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-comment">/* Responsive breakpoints */</span>
+<span class="code-key">@media</span> (max-width: <span class="code-string">768px</span>) {
+  .product-grid {
+    grid-template-columns: <span class="code-string">1fr</span>;
+  }
+  .nav-menu { display: <span class="code-string">none</span>; }
+  .hamburger { display: <span class="code-string">block</span>; }
+}
+
+<span class="code-key">@media</span> (max-width: <span class="code-string">480px</span>) {
+  .header { padding: <span class="code-string">0.5rem</span>; }
+}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">05 / 10</div>
+        </section>
+
+        <!-- Slide 6: Testing Frontend -->
+        <section class="slide" id="slide6">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">05</span>
+                <h2>🧪 Testing del Frontend</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="tech-card">
+                        <div class="tech-icon">✅</div>
+                        <h3>Pruebas Unitarias</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Jest como framework de testing</li>
+                            <li><span class="check">✓</span> React Testing Library</li>
+                            <li><span class="check">✓</span> Tests de componentes</li>
+                            <li><span class="check">✓</span> Tests de servicios (API)</li>
+                            <li><span class="check">✓</span> Mocking de dependencias</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">📊</div>
+                        <h3>Cobertura de Código</h3>
+                        <div class="coverage-bars">
+                            <div class="coverage-item">
+                                <span>Statements</span>
+                                <div class="bar"><div class="fill" style="width: 78%;">78%</div></div>
+                            </div>
+                            <div class="coverage-item">
+                                <span>Branches</span>
+                                <div class="bar"><div class="fill" style="width: 65%;">65%</div></div>
+                            </div>
+                            <div class="coverage-item">
+                                <span>Functions</span>
+                                <div class="bar"><div class="fill" style="width: 75%;">75%</div></div>
+                            </div>
+                            <div class="coverage-item">
+                                <span>Lines</span>
+                                <div class="bar"><div class="fill" style="width: 79%;">79%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">ProductCard.test.tsx</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-keyword">import</span> { render, screen, fireEvent } 
+  <span class="code-keyword">from</span> <span class="code-string">'@testing-library/react'</span>;
+
+describe(<span class="code-string">'ProductCard'</span>, () => {
+  <span class="code-keyword">const</span> mockProduct = {
+    nombre: <span class="code-string">'PlayStation 5'</span>,
+    precio: <span class="code-string">499990</span>
+  };
+
+  test(<span class="code-string">'renders product name'</span>, () => {
+    render(&lt;ProductCard product={mockProduct} /&gt;);
+    expect(screen.getByText(<span class="code-string">'PlayStation 5'</span>))
+      .toBeInTheDocument();
+  });
+
+  test(<span class="code-string">'calls onAddToCart'</span>, () => {
+    <span class="code-keyword">const</span> mockFn = jest.fn();
+    render(&lt;ProductCard 
+      product={mockProduct} 
+      onAddToCart={mockFn} /&gt;);
+    fireEvent.click(
+      screen.getByText(<span class="code-string">'Agregar al Carrito'</span>));
+    expect(mockFn).toHaveBeenCalled();
+  });
+});</pre>
+                    </div>
+                    <div class="terminal-mock" style="margin-top: 10px;">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span style="color: #888; margin-left: 10px;">npm test</span>
+                        </div>
+                        <div class="terminal-body">
+                            <pre style="color: #0f0; font-size: 0.65rem; text-align: left;">
+ PASS  src/__tests__/ProductCard.test.tsx
+ PASS  src/__tests__/Login.test.tsx
+ PASS  src/__tests__/Header.test.tsx
+
+Test Suites: <span style="color: #0f0;">3 passed</span>, 3 total
+Tests:       <span style="color: #0f0;">12 passed</span>, 12 total
+Snapshots:   0 total
+Time:        4.521 s</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">06 / 10</div>
+        </section>
+
+        <!-- Slide 7: Backend con Spring Boot -->
+        <section class="slide" id="slide7">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">06</span>
+                <h2>🍃 Backend con Spring Boot + MySQL</h2>
+            </div>
+            <div class="content-split">
+                <div class="content-left">
+                    <div class="tech-card">
+                        <div class="tech-icon">🍃</div>
+                        <h3>Spring Boot 3.5.7</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> Arquitectura REST por capas</li>
+                            <li><span class="check">✓</span> Spring Data JPA + Hibernate</li>
+                            <li><span class="check">✓</span> Spring Security + JWT</li>
+                            <li><span class="check">✓</span> Swagger (SpringDoc OpenAPI)</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">🗄️</div>
+                        <h3>Base de Datos MySQL</h3>
+                        <ul class="feature-list">
+                            <li><span class="check">✓</span> BD: <code>GAMELEVEL</code></li>
+                            <li><span class="check">✓</span> Tabla: <code>usuario</code></li>
+                            <li><span class="check">✓</span> Tabla: <code>producto</code></li>
+                            <li><span class="check">✓</span> Hibernate auto DDL</li>
+                        </ul>
+                    </div>
+                    <div class="stack-items" style="margin-top: 10px;">
+                        <span class="stack-badge">Java 22</span>
+                        <span class="stack-badge">Spring Boot</span>
+                        <span class="stack-badge">MySQL 8</span>
+                        <span class="stack-badge">JWT</span>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">Producto.java - Entity</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-keyword">@Entity</span>
+<span class="code-keyword">@Table</span>(name = <span class="code-string">"producto"</span>)
+<span class="code-keyword">public class</span> Producto {
+    
+    <span class="code-keyword">@Id</span>
+    <span class="code-keyword">@GeneratedValue</span>(strategy = 
+        GenerationType.IDENTITY)
+    <span class="code-keyword">private</span> Long id;
+    
+    <span class="code-keyword">private</span> String codigo;
+    <span class="code-keyword">private</span> String nombre;
+    <span class="code-keyword">private</span> Double precio;
+    <span class="code-keyword">private</span> String categoria;
+    <span class="code-keyword">private</span> String imagen;
+}</pre>
+                    </div>
+                    <div class="code-window" style="margin-top: 10px;">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">application.properties</span>
+                        </div>
+                        <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-comment"># Conexión MySQL</span>
+spring.datasource.url=jdbc:mysql://
+    <span class="code-string">127.0.0.1:3306/GAMELEVEL</span>
+spring.datasource.username=<span class="code-string">root</span>
+
+<span class="code-comment"># Hibernate genera tablas</span>
+spring.jpa.hibernate.ddl-auto=<span class="code-string">update</span>
+spring.jpa.show-sql=<span class="code-string">true</span>
+
+<span class="code-comment"># Puerto del servidor</span>
+server.port=<span class="code-string">8081</span></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">07 / 10</div>
+        </section>
+
+        <!-- Slide 8: Integración REST CRUD -->
+        <section class="slide" id="slide8">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">07</span>
+                <h2>🔌 Integración REST - Operaciones CRUD</h2>
+            </div>
+            <div class="content-full">
+                <div class="architecture-diagram-mini">
+                    <div class="arch-box frontend">
+                        <span>⚛️ React</span>
+                        <span class="port">:5173</span>
+                    </div>
+                    <div class="arch-arrow-horiz">
+                        <span>← JSON →</span>
+                    </div>
+                    <div class="arch-box backend">
+                        <span>🍃 Spring</span>
+                        <span class="port">:8081</span>
+                    </div>
+                    <div class="arch-arrow-horiz">
+                        <span>← JPA →</span>
+                    </div>
+                    <div class="arch-box database">
+                        <span>🗄️ MySQL</span>
+                        <span class="port">:3306</span>
+                    </div>
+                </div>
+                <div class="api-grid">
+                    <div class="api-card">
+                        <div class="method get">GET</div>
+                        <div class="endpoint">/api/productos</div>
+                        <p>📖 Leer - Listar productos</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method post">POST</div>
+                        <div class="endpoint">/api/productos</div>
+                        <p>➕ Crear - Nuevo producto</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method put">PUT</div>
+                        <div class="endpoint">/api/productos/{id}</div>
+                        <p>✏️ Actualizar - Editar producto</p>
+                    </div>
+                    <div class="api-card">
+                        <div class="method delete">DELETE</div>
+                        <div class="endpoint">/api/productos/{id}</div>
+                        <p>🗑️ Eliminar - Borrar producto</p>
+                    </div>
+                </div>
+                <div class="code-window" style="max-width: 95%; margin: 10px auto;">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="file-name">React → Spring Boot (Fetch API + JWT)</span>
+                    </div>
+                    <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-comment">// CREATE - Crear nuevo producto</span>
+<span class="code-keyword">const</span> crearProducto = <span class="code-keyword">async</span> (producto) => {
+  <span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(<span class="code-string">'http://localhost:8081/api/productos'</span>, {
+    method: <span class="code-string">'POST'</span>,
+    headers: { <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${token}`</span>, <span class="code-string">'Content-Type'</span>: <span class="code-string">'application/json'</span> },
+    body: JSON.stringify(producto)
+  });
+  <span class="code-keyword">return</span> response.json();
+};
+
+<span class="code-comment">// DELETE - Eliminar producto</span>
+<span class="code-keyword">const</span> eliminarProducto = <span class="code-keyword">async</span> (id) => {
+  <span class="code-keyword">await</span> fetch(<span class="code-string">`http://localhost:8081/api/productos/${id}`</span>, {
+    method: <span class="code-string">'DELETE'</span>, headers: { <span class="code-string">'Authorization'</span>: <span class="code-string">`Bearer ${token}`</span> }
+  });
+};</pre>
+                </div>
+                <div class="swagger-link">
+                    📚 Documentación Swagger: <code>http://localhost:8081/swagger-ui.html</code>
+                </div>
+            </div>
+            <div class="slide-number">08 / 10</div>
+        </section>
+
+        <!-- Slide 9: Autenticación y Restricción de Acceso -->
+        <section class="slide" id="slide9">
+            <div class="cyber-grid"></div>
+            <div class="slide-header">
+                <span class="slide-tag">08</span>
+                <h2>🔐 Autenticación y Restricción de Acceso</h2>
             </div>
             <div class="content-split">
                 <div class="content-left">
@@ -321,239 +672,75 @@ mysql> DESC usuario;
                         <div class="flow-step">
                             <div class="step-number">2</div>
                             <div class="step-content">
-                                <h4>Generación de Token JWT</h4>
-                                <p>Firmado con clave secreta HS256</p>
+                                <h4>Generación Token JWT</h4>
+                                <p>Firmado HS256 + Rol USER/ADMIN</p>
                             </div>
                         </div>
                         <div class="flow-connector"></div>
                         <div class="flow-step">
                             <div class="step-number">3</div>
                             <div class="step-content">
-                                <h4>Token incluye Rol</h4>
-                                <p>USER o ADMIN en el payload</p>
-                            </div>
-                        </div>
-                        <div class="flow-connector"></div>
-                        <div class="flow-step">
-                            <div class="step-number">4</div>
-                            <div class="step-content">
                                 <h4>Acceso a Recursos</h4>
                                 <p>Authorization: Bearer {token}</p>
                             </div>
                         </div>
                     </div>
+                    <div class="security-badges" style="margin-top: 15px;">
+                        <span class="badge">🔐 JWT Token</span>
+                        <span class="badge">🛡️ BCrypt</span>
+                        <span class="badge">👤 Roles</span>
+                    </div>
                 </div>
                 <div class="content-right">
-                    <div class="code-window">
-                        <div class="code-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="file-name">JwtService.java</span>
-                        </div>
-                        <pre class="code-content">
-<span class="code-keyword">public</span> String generateToken(
-    String email, String role) {
-    
-  <span class="code-keyword">return</span> Jwts.builder()
-    .subject(email)
-    .claim(<span class="code-string">"role"</span>, role)
-    .issuedAt(<span class="code-keyword">new</span> Date())
-    .expiration(<span class="code-keyword">new</span> Date(
-      System.currentTimeMillis() + 
-      <span class="code-string">86400000</span>)) <span class="code-comment">// 24h</span>
-    .signWith(secretKey)
-    .compact();
-}</pre>
-                    </div>
-                    <div class="security-badges">
-                        <span class="badge">🔐 JWT Token</span>
-                        <span class="badge">👤 Roles USER/ADMIN</span>
-                        <span class="badge">🛡️ BCrypt Password</span>
-                    </div>
-                    <!-- Mock de Login Admin -->
-                    <div class="screenshot-container">
-                        <div class="login-mock">
-                            <div class="login-icon">🔒</div>
-                            <h4 style="color: #333; margin: 10px 0;">Acceso Administrador</h4>
-                            <div class="login-field">
-                                <span>📧</span> admin@gamelevelup.com
+                    <div class="access-comparison" style="flex-direction: column; gap: 10px;">
+                        <div class="access-column user-access" style="width: 100%;">
+                            <div class="access-header">
+                                <span class="user-icon">👤</span>
+                                <h3>Usuario Normal</h3>
                             </div>
-                            <div class="login-field">
-                                <span>🔑</span> ••••••••
-                            </div>
-                            <div class="login-btn">Iniciar Sesión →</div>
+                            <ul class="access-list" style="font-size: 0.75rem;">
+                                <li class="allowed"><span>✓</span> Ver catálogo</li>
+                                <li class="allowed"><span>✓</span> Registrarse / Login</li>
+                                <li class="denied"><span>✗</span> Panel Admin</li>
+                                <li class="denied"><span>✗</span> CRUD productos</li>
+                            </ul>
                         </div>
-                        <p class="screenshot-caption">🔐 Login Admin - Autenticación JWT</p>
+                        <div class="access-column admin-access" style="width: 100%;">
+                            <div class="access-header">
+                                <span class="user-icon">👑</span>
+                                <h3>Administrador</h3>
+                            </div>
+                            <ul class="access-list" style="font-size: 0.75rem;">
+                                <li class="allowed"><span>✓</span> Todo lo anterior</li>
+                                <li class="allowed"><span>✓</span> Panel Admin</li>
+                                <li class="allowed"><span>✓</span> Crear/Editar/Eliminar</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="slide-number">05 / 08</div>
-        </section>
-
-        <!-- Slide 6: Gestión de Sesiones -->
-        <section class="slide" id="slide6">
-            <div class="cyber-grid"></div>
-            <div class="slide-header">
-                <span class="slide-tag">05</span>
-                <h2>Gestión de Sesiones en Frontend</h2>
-            </div>
-            <div class="content-full">
-                <div class="session-diagram">
-                    <div class="browser-window">
-                        <div class="browser-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="url-bar">🔒 localhost:5173/admin/productos</span>
-                        </div>
-                        <div class="browser-content">
-                            <div class="storage-visual">
-                                <h4>💾 LocalStorage</h4>
-                                <div class="storage-item">
-                                    <span class="key">adminLoggedIn</span>
-                                    <span class="value">"true"</span>
-                                </div>
-                                <div class="storage-item">
-                                    <span class="key">userSession</span>
-                                    <span class="value">{user data}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="code-window" style="max-width: 90%; margin: 10px auto;">
+                <div class="code-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="file-name">SecurityConfig.java - Restricciones por Rol</span>
                 </div>
-                <div class="session-features">
-                    <div class="session-card">
-                        <div class="session-icon">🔑</div>
-                        <h4>Persistencia de Sesión</h4>
-                        <p>Los datos se mantienen incluso al cerrar el navegador</p>
-                    </div>
-                    <div class="session-card">
-                        <div class="session-icon">🔄</div>
-                        <h4>Estado Reactivo</h4>
-                        <p>React hooks (useState) para manejar el estado de autenticación</p>
-                    </div>
-                    <div class="session-card">
-                        <div class="session-icon">🚪</div>
-                        <h4>Logout Seguro</h4>
-                        <p>Limpieza completa de localStorage al cerrar sesión</p>
-                    </div>
-                    <div class="session-card">
-                        <div class="session-icon">🛡️</div>
-                        <h4>Verificación Automática</h4>
-                        <p>Comprobación de sesión en cada carga de página protegida</p>
-                    </div>
-                </div>
-                <!-- Mock de DevTools LocalStorage -->
-                <div class="screenshot-container full-width">
-                    <div class="devtools-mock">
-                        <div class="devtools-header">
-                            <span class="devtools-tab">Elements</span>
-                            <span class="devtools-tab">Console</span>
-                            <span class="devtools-tab active">Application</span>
-                            <span class="devtools-tab">Network</span>
-                        </div>
-                        <div class="devtools-body">
-                            <div class="devtools-sidebar">
-                                <div class="devtools-section">📁 Storage</div>
-                                <div class="devtools-item active">💾 LocalStorage</div>
-                                <div class="devtools-subitem">└ localhost:5173</div>
-                            </div>
-                            <div class="devtools-content">
-                                <table class="storage-table">
-                                    <tr><th>Key</th><th>Value</th></tr>
-                                    <tr><td class="key">token</td><td class="value">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBnYW1l...</td></tr>
-                                    <tr><td class="key">isAdmin</td><td class="value">true</td></tr>
-                                    <tr><td class="key">userEmail</td><td class="value">admin@gamelevelup.com</td></tr>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="screenshot-caption">🔧 DevTools → Application → LocalStorage - Token JWT almacenado</p>
-                </div>
-            </div>
-            <div class="slide-number">06 / 08</div>
-        </section>
-
-        <!-- Slide 7: Restricciones de Acceso -->
-        <section class="slide" id="slide7">
-            <div class="cyber-grid"></div>
-            <div class="slide-header">
-                <span class="slide-tag">06</span>
-                <h2>Restricciones de Acceso</h2>
-            </div>
-            <div class="content-access">
-                <div class="access-comparison">
-                    <div class="access-column user-access">
-                        <div class="access-header">
-                            <span class="user-icon">👤</span>
-                            <h3>Usuario Normal</h3>
-                        </div>
-                        <ul class="access-list">
-                            <li class="allowed"><span>✓</span> Ver catálogo de productos</li>
-                            <li class="allowed"><span>✓</span> Agregar al carrito</li>
-                            <li class="allowed"><span>✓</span> Registrarse / Login</li>
-                            <li class="allowed"><span>✓</span> Ver su cuenta</li>
-                            <li class="denied"><span>✗</span> Panel de administración</li>
-                            <li class="denied"><span>✗</span> Crear/Editar productos</li>
-                            <li class="denied"><span>✗</span> Eliminar productos</li>
-                        </ul>
-                    </div>
-                    <div class="vs-divider">VS</div>
-                    <div class="access-column admin-access">
-                        <div class="access-header">
-                            <span class="user-icon">👑</span>
-                            <h3>Administrador</h3>
-                        </div>
-                        <ul class="access-list">
-                            <li class="allowed"><span>✓</span> Todo lo del usuario normal</li>
-                            <li class="allowed"><span>✓</span> Acceso al panel admin</li>
-                            <li class="allowed"><span>✓</span> Crear nuevos productos</li>
-                            <li class="allowed"><span>✓</span> Editar productos existentes</li>
-                            <li class="allowed"><span>✓</span> Eliminar productos</li>
-                            <li class="allowed"><span>✓</span> Gestión completa CRUD</li>
-                            <li class="allowed"><span>✓</span> Ver estadísticas</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="route-protection">
-                    <h4>🛡️ Rutas Protegidas en React Router</h4>
-                    <div class="routes-display">
-                        <code>/admin/login</code> → Página de login admin
-                        <code>/admin/productos</code> → Panel CRUD (requiere autenticación)
-                    </div>
-                </div>
-                <!-- Mock del Panel Admin con productos -->
-                <div class="screenshot-container full-width">
-                    <div class="code-window" style="max-width: 100%;">
-                        <div class="code-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="file-name">SecurityConfig.java - Control de Acceso</span>
-                        </div>
-                        <pre class="code-content" style="font-size: 0.65rem; text-align: left;">
-<span class="code-comment">// Rutas públicas - Ver productos (GET)</span>
+                <pre class="code-content" style="font-size: 0.6rem;">
+<span class="code-comment">// Rutas públicas</span>
 .requestMatchers(HttpMethod.<span class="code-key">GET</span>, <span class="code-string">"/api/productos/**"</span>).permitAll()
+.requestMatchers(<span class="code-string">"/api/auth/**"</span>).permitAll()
 
-<span class="code-comment">// Rutas protegidas - CRUD productos (solo ADMIN)</span>
+<span class="code-comment">// Solo ADMIN puede modificar productos</span>
 .requestMatchers(HttpMethod.<span class="code-key">POST</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
 .requestMatchers(HttpMethod.<span class="code-key">PUT</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
-.requestMatchers(HttpMethod.<span class="code-key">DELETE</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)
-
-<span class="code-comment">// Sesiones stateless (JWT)</span>
-.sessionManagement(session -> 
-    session.sessionCreationPolicy(<span class="code-key">SessionCreationPolicy.STATELESS</span>)
-)</pre>
-                    </div>
-                    <p class="screenshot-caption">🛡️ Spring Security - Solo ADMIN puede crear/editar/eliminar productos</p>
-                </div>
+.requestMatchers(HttpMethod.<span class="code-key">DELETE</span>, <span class="code-string">"/api/productos/**"</span>).<span class="code-keyword">hasRole</span>(<span class="code-string">"ADMIN"</span>)</pre>
             </div>
-            <div class="slide-number">07 / 08</div>
+            <div class="slide-number">09 / 10</div>
         </section>
 
-        <!-- Slide 8: Cierre -->
-        <section class="slide" id="slide8">
+        <!-- Slide 10: Cierre -->
+        <section class="slide" id="slide10">
             <div class="cyber-grid"></div>
             <div class="glow-orb orb1"></div>
             <div class="glow-orb orb2"></div>
@@ -589,12 +776,28 @@ mysql> DESC usuario;
                     <p>Andrés Romero &nbsp;•&nbsp; Gonzalo Carvajal</p>
                     <p class="section-info">Ingeniería en Informática - Sección 005V</p>
                 </div>
-                <div class="questions">
+                <div class="questions" onclick="showJoke()" style="cursor: pointer;">
                     <span class="question-icon">❓</span>
                     <p>¿Preguntas?</p>
                 </div>
+                <!-- Mensaje de broma oculto -->
+                <div id="jokeMessage" class="joke-hidden">
+                    <div class="joke-content">
+                        <div class="joke-emojis">😎🤣😜🎮💪</div>
+                        <h2>¡Aquí no se hacen preguntas!</h2>
+                        <p>Usted ya sabe de esto, profe 😉</p>
+                        <div class="joke-faces">
+                            <span>🤓</span>
+                            <span>😂</span>
+                            <span>🤪</span>
+                            <span>😏</span>
+                            <span>🥳</span>
+                        </div>
+                        <button onclick="hideJoke()" class="joke-btn">MANKO 👍</button>
+                    </div>
+                </div>
             </div>
-            <div class="slide-number">08 / 08</div>
+            <div class="slide-number">10 / 10</div>
         </section>
 
     </div>

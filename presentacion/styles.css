@@ -48,12 +48,13 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
-    padding: 60px 80px; /* Padding normal - navegación ahora está arriba */
+    padding: 30px 50px 80px 50px; /* Reducido para más espacio */
     display: none;
     opacity: 0;
     transition: opacity 0.5s ease;
     background: var(--bg-dark);
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .slide.active {
@@ -269,24 +270,24 @@ body {
 .slide-header {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 40px;
+    gap: 15px;
+    margin-bottom: 20px;
     z-index: 1;
 }
 
 .slide-tag {
     font-family: 'Orbitron', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--bg-dark);
     background: var(--gradient-1);
-    padding: 10px 20px;
+    padding: 8px 16px;
     border-radius: 8px;
 }
 
 .slide-header h2 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--text-light);
 }
@@ -421,15 +422,15 @@ body {
 .api-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 30px;
+    gap: 15px;
+    margin-bottom: 15px;
 }
 
 .api-card {
     background: var(--bg-card);
     border: 1px solid rgba(0, 240, 255, 0.2);
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 10px;
+    padding: 12px 15px;
     transition: all 0.3s ease;
 }
 
@@ -440,11 +441,11 @@ body {
 
 .method {
     display: inline-block;
-    padding: 5px 12px;
-    border-radius: 6px;
+    padding: 3px 10px;
+    border-radius: 4px;
     font-weight: 700;
-    font-size: 0.8rem;
-    margin-bottom: 10px;
+    font-size: 0.7rem;
+    margin-bottom: 6px;
 }
 
 .method.get { background: #2e7d32; color: white; }
@@ -454,34 +455,35 @@ body {
 
 .endpoint {
     font-family: 'Courier New', monospace;
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: var(--primary);
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .api-card p {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--text-dim);
+    margin: 0;
 }
 
 .tech-stack {
     background: var(--bg-card);
     border: 1px solid rgba(123, 46, 255, 0.3);
-    border-radius: 12px;
-    padding: 25px;
+    border-radius: 10px;
+    padding: 15px 20px;
     text-align: center;
 }
 
 .tech-stack h4 {
     color: var(--accent);
-    margin-bottom: 15px;
-    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-size: 1rem;
 }
 
 .stack-items {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
 }
 
@@ -489,9 +491,9 @@ body {
     background: rgba(123, 46, 255, 0.2);
     border: 1px solid var(--accent);
     color: var(--text-light);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 0.9rem;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
 }
 
 /* ========================================
@@ -1114,23 +1116,23 @@ body {
    ======================================== */
 
 .screenshot-container {
-    margin-top: 20px;
+    margin-top: 10px;
     text-align: center;
     background: rgba(0, 0, 0, 0.3);
-    border-radius: 12px;
-    padding: 15px;
+    border-radius: 8px;
+    padding: 10px;
     border: 1px solid rgba(0, 240, 255, 0.2);
 }
 
 .screenshot-container.full-width {
-    margin-top: 30px;
-    padding: 20px;
+    margin-top: 15px;
+    padding: 12px;
 }
 
 .screenshot {
     max-width: 100%;
-    max-height: 250px;
-    border-radius: 8px;
+    max-height: 150px;
+    border-radius: 6px;
     box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3),
                 0 0 40px rgba(123, 46, 255, 0.2);
     border: 2px solid rgba(0, 240, 255, 0.3);
@@ -1144,12 +1146,12 @@ body {
 }
 
 .screenshot-container.full-width .screenshot {
-    max-height: 300px;
+    max-height: 180px;
 }
 
 .screenshot-caption {
-    margin-top: 12px;
-    font-size: 0.9rem;
+    margin-top: 8px;
+    font-size: 0.75rem;
     color: var(--primary);
     font-weight: 500;
     letter-spacing: 0.5px;
@@ -1385,6 +1387,377 @@ body {
    Responsive
    ======================================== */
 
+/* ========================================
+   Joke Message Styles
+   ======================================== */
+
+.joke-hidden {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.joke-hidden.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.joke-content {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 30px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.5),
+                0 0 100px rgba(123, 46, 255, 0.3);
+    animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.joke-emojis {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.joke-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px var(--primary);
+}
+
+.joke-content p {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.joke-faces {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.joke-faces span {
+    animation: rotate 2s infinite;
+    display: inline-block;
+}
+
+.joke-faces span:nth-child(2) { animation-delay: 0.2s; }
+.joke-faces span:nth-child(3) { animation-delay: 0.4s; }
+.joke-faces span:nth-child(4) { animation-delay: 0.6s; }
+.joke-faces span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes rotate {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.1); }
+}
+
+.joke-btn {
+    background: var(--gradient-1);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bg-dark);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.joke-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--primary);
+}
+
+.questions {
+    transition: transform 0.3s ease;
+}
+
+.questions:hover {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   Slide 2: HTML/CSS
+   ======================================== */
+
+.course-info {
+    margin-top: 15px;
+}
+
+.course-badge {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   Slide 4: GitHub Repository
+   ======================================== */
+
+.git-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.github-card {
+    background: var(--bg-card);
+    border: 2px solid var(--primary);
+    border-radius: 15px;
+    padding: 20px 40px;
+    text-align: center;
+    box-shadow: var(--glow-cyan);
+}
+
+.github-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.github-icon {
+    font-size: 2rem;
+}
+
+.github-repo {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+.github-stats {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.github-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.stat-icon {
+    font-size: 1rem;
+}
+
+.git-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.git-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.git-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.git-card h4 {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.git-card p {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+}
+
+/* ========================================
+   Slide 5: Responsive Demo
+   ======================================== */
+
+.responsive-demo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.device {
+    background: var(--bg-card);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.device.desktop {
+    width: 160px;
+    height: 100px;
+}
+
+.device.tablet {
+    width: 100px;
+    height: 80px;
+}
+
+.device.mobile {
+    width: 50px;
+    height: 80px;
+}
+
+.device-header {
+    background: rgba(0, 240, 255, 0.2);
+    padding: 3px;
+    text-align: center;
+    font-size: 0.5rem;
+    color: var(--primary);
+}
+
+.device-screen {
+    padding: 5px;
+}
+
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+}
+
+.mini-grid.tablet-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.mini-grid.mobile-grid {
+    grid-template-columns: 1fr;
+}
+
+.mini-card {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    height: 20px;
+    border-radius: 3px;
+}
+
+/* ========================================
+   Slide 6: Testing Coverage
+   ======================================== */
+
+.coverage-bars {
+    margin-top: 10px;
+}
+
+.coverage-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+}
+
+.coverage-item span {
+    width: 70px;
+    color: var(--text-dim);
+}
+
+.coverage-item .bar {
+    flex: 1;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.coverage-item .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success), var(--primary));
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: var(--bg-dark);
+}
+
+/* ========================================
+   Slide 8: Integration Architecture
+   ======================================== */
+
+.architecture-diagram-mini {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.architecture-diagram-mini .arch-box {
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.arch-arrow-horiz {
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+.swagger-link {
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.swagger-link code {
+    color: var(--primary);
+}
+
 @media (max-width: 1200px) {
     .slide {
         padding: 40px;
@@ -1405,6 +1778,10 @@ body {
     .integration-features {
         grid-template-columns: repeat(2, 1fr);
     }
+    
+    .git-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 900px) {
@@ -1420,5 +1797,9 @@ body {
     .vs-divider {
         transform: rotate(90deg);
         margin: 20px 0;
+    }
+    
+    .responsive-demo {
+        flex-wrap: wrap;
     }
 }

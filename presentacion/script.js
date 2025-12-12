@@ -1,6 +1,6 @@
 // Presentation Navigation Script
 let currentSlide = 1;
-const totalSlides = 8;
+const totalSlides = 10;
 
 // Initialize indicators
 function initIndicators() {
@@ -113,4 +113,32 @@ document.addEventListener('keydown', (e) => {
             document.exitFullscreen();
         }
     }
+    // Escape para cerrar el joke
+    if (e.key === 'Escape') {
+        hideJoke();
+    }
 });
+
+// Joke functions - Easter egg de preguntas
+function showJoke() {
+    const jokeElement = document.getElementById('jokeMessage');
+    if (jokeElement) {
+        jokeElement.classList.add('show');
+        // Agregar sonido de risa (opcional)
+        playLaughSound();
+    }
+}
+
+function hideJoke() {
+    const jokeElement = document.getElementById('jokeMessage');
+    if (jokeElement) {
+        jokeElement.classList.remove('show');
+    }
+}
+
+// Efecto de sonido opcional
+function playLaughSound() {
+    // Si quieres agregar un sonido, descomenta esto:
+    // const audio = new Audio('path/to/laugh.mp3');
+    // audio.play();
+}
