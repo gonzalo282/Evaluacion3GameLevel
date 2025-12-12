@@ -30,15 +30,19 @@ export interface User {
 };*/
 
 export const logout = async () => {
-  const response = await fetch(`${API}/logout`, {
-    method: 'POST',
-  });
-
-  if (!response.ok) {
-    throw new Error('Error al cerrar sesión');
+  // Limpiar localStorage
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  localStorage.removeItem('tokenExpiresAt');
+  
+  try {
+    const response = await fetch(`${API}/logout`, {
+      method: 'POST',
+    });
+    return response.ok;
+  } catch {
+    return true; // Logout local exitoso aunque falle el servidor
   }
-
-  return response.json();
 };
 
 export const getCurrentUser = async (): Promise<User> => {
@@ -51,8 +55,17 @@ export const getCurrentUser = async (): Promise<User> => {
   return response.json();
 };
 
-const API_URL = 'http://localhost:8080/api/auth';
-export async function login(credentials: LoginCredentials): Promise<User> {
+const API_URL = 'http://localhost:8081/api/auth';
+
+interface AuthResponse {
+  token: string;
+  correo: string;
+  nombre: string;
+  role: string;
+  expiresIn: number;
+}
+
+export async function login(credentials: LoginCredentials): Promise<AuthResponse> {
   const response = await fetch(`${API_URL}/login`, {
     method: 'POST',
     headers: {
@@ -65,10 +78,37 @@ export async function login(credentials: LoginCredentials): Promise<User> {
     throw new Error('Credenciales inválidas');
   }
 
-  const user = (await response.json()) as User;
+  const authResponse = (await response.json()) as AuthResponse;
 
-  // Guardar usuario en localStorage (opcional)
-  localStorage.setItem('user', JSON.stringify(user));
+  // Guardar token JWT en localStorage (dura 24 horas)
+  localStorage.setItem('token', authResponse.token);
+  
+  // Guardar información del usuario
+  localStorage.setItem('user', JSON.stringify({
+    correo: authResponse.correo,
+    nombre: authResponse.nombre,
+    role: authResponse.role
+  }));
+  
+  // Guardar tiempo de expiración
+  const expiresAt = Date.now() + authResponse.expiresIn;
+  localStorage.setItem('tokenExpiresAt', expiresAt.toString());
 
-  return user;
-};
+  return authResponse;
+}
+
+// Verificar si el token está expirado
+export function isTokenExpired(): boolean {
+  const expiresAt = localStorage.getItem('tokenExpiresAt');
+  if (!expiresAt) return true;
+  return Date.now() > parseInt(expiresAt);
+}
+
+// Obtener token si no está expirado
+export function getValidToken(): string | null {
+  if (isTokenExpired()) {
+    logout();
+    return null;
+  }
+  return localStorage.getItem('token');
+}

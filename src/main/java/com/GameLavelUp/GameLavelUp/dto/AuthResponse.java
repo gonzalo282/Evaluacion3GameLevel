@@ -20,6 +20,9 @@ public class AuthResponse {
     
     @Schema(description = "Rol del usuario", example = "USER")
     private String role;
+    
+    @Schema(description = "Tiempo de expiración del token en milisegundos", example = "86400000")
+    private Long expiresIn;
 
     public AuthResponse() {}
 
@@ -28,6 +31,7 @@ public class AuthResponse {
         this.correo = correo;
         this.nombre = nombre;
         this.role = role;
+        this.expiresIn = 86400000L; // 24 horas en milisegundos
     }
 
     // Getters y Setters
@@ -61,5 +65,13 @@ public class AuthResponse {
 
     public void setRole(String role) {
         this.role = role;
+    }
+    
+    public Long getExpiresIn() {
+        return expiresIn;
+    }
+
+    public void setExpiresIn(Long expiresIn) {
+        this.expiresIn = expiresIn;
     }
 }
